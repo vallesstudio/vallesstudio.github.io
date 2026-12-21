@@ -1,0 +1,10 @@
+/* Valles Studio ortak: arka planda logo filigranı ve alt bilgi. */
+body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background: url(/assets/valles_amblem.png) center 55% / min(78vmin, 560px) no-repeat; opacity: .08; }
+body > * { position: relative; z-index: 1; }
+footer.valles { margin: 40px auto 0; padding: 18px 12px 8px; text-align: center; font-size: .9rem; opacity: .9;
+  display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
+footer.valles img { width: 34px; height: 34px; border-radius: 50%; }
+footer.valles a { color: inherit; }
+p.valles-dev { font-size: .95rem; opacity: .85; }
+section { background-color: rgba(255, 255, 255, .78) !important; }

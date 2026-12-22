@@ -180,7 +180,7 @@
   };
   var sor = document.createElement('script');
   sor.async = true;
-  sor.src = 'https://itunes.apple.com/lookup?id=' + nolar.join(',') + '&callback=iosCevap';
+  sor.src = 'https://itunes.apple.com/lookup?id=' + nolar.join(',') + '&callback=iosCevap&_=' + Date.now(); // _: Apple'ın önbelleğindeki eski cevabı atlatır
   document.body.appendChild(sor);
 </script>
 </body>

@@ -94,7 +94,7 @@
     window['ios_' + o.ios] = function (r) {
       if (r && r.resultCount > 0) b.replaceChild(magaza('ios', t[2], 'https://apps.apple.com/app/id' + o.ios, SVG.apple), ios);
     };
-    var s = document.createElement('script'); s.async = true; s.src = 'https://itunes.apple.com/lookup?id=' + o.ios + '&callback=ios_' + o.ios; document.body.appendChild(s);
+    var s = document.createElement('script'); s.async = true; s.src = 'https://itunes.apple.com/lookup?id=' + o.ios + '&callback=ios_' + o.ios + '&_=' + Date.now(); document.body.appendChild(s);
     if (!o.pkg) el(b, 'span', 'soon', 'Android · ' + t[3]);
     var alt = el(sag, 'span', 'alt');
     if (o.indir) el(alt, 'a', '', t[5]).href = o.indir;

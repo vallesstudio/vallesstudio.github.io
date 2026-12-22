@@ -20,15 +20,16 @@
 <style>
   :root { --orange: #ff7a1a; --dark: #2e2a26; }
   * { box-sizing: border-box; }
-  body { margin: 0; min-height: 100vh; font-family: -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-         color: #fff; background: linear-gradient(#ff7a1a, #ffbe3c); display: flex; justify-content: center; text-align: center; }
-  main { width: 100%; max-width: 420px; padding: 28px 16px 40px; }
-  .logo { width: 96px; height: 96px; border-radius: 24px; box-shadow: 0 10px 28px rgba(120,50,0,.35); background: #fff; }
-  h1 { font-size: 1.9rem; margin: 14px 0 4px; text-shadow: 0 3px 0 rgba(150,70,10,.45); }
-  p.tag { font-size: 1.08rem; margin: 0 0 22px; line-height: 1.45; font-weight: 700; }
+  /* Tema (kullanıcı 2026-12-22): ana sayfadakiyle aynı; koyu mor gökyüzü renk geçişi ve üstte Valles kapağı. */
+  body { margin: 0; min-height: 100vh; font-family: -apple-system, Segoe UI, Roboto, Arial, sans-serif; color: #fff4e2;
+         background: linear-gradient(#221434 0%, #5a2a3c 45%, #8a3a2c 75%, #3a1618 100%) fixed; text-align: center; }
+  .hero { width: 100%; aspect-ratio: 16 / 9; max-height: 34vh; object-fit: cover; object-position: center 30%; display: block; }
+  main { width: 100%; max-width: 420px; margin: 0 auto; padding: 18px 16px 40px; }
+  h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  p.tag { font-size: 1.12rem; margin: 0 0 20px; line-height: 1.45; font-weight: 700; }
   .cards { display: grid; grid-template-columns: 1fr; gap: 12px; }
   .card { display: flex; flex-direction: column; gap: 12px; background: #fff; color: var(--dark); border-radius: 18px;
-          padding: 14px; box-shadow: 0 8px 20px rgba(120,50,0,.25); text-align: start; }
+          padding: 14px; box-shadow: 0 10px 24px rgba(0,0,0,.35); text-align: start; }
   .card .head { display: flex; align-items: center; gap: 12px; }
   .card img { width: 64px; height: 64px; border-radius: 15px; flex: none; box-shadow: 0 3px 8px rgba(0,0,0,.18); }
   .card strong { font-size: 1.08rem; line-height: 1.25; }
@@ -38,8 +39,10 @@
   .mini.ios { background: #0a66e8; color: #fff; box-shadow: 0 3px 0 #063c8c; }
   a.mini:active { transform: translateY(2px); box-shadow: none; }
   .mini.off { background: #ece7e1; color: #8a8178; cursor: default; font-weight: 700; }
-  .card.soon { opacity: .72; }
-  .card.soon img { filter: grayscale(.35); }
+  /* Yayında olmayanlar ana sayfadaki koyu, yarı saydam kart gibi; yayındakiler beyaz ve öne çıkar. */
+  .card.soon { background: rgba(20,8,16,.45); color: #fff4e2; border: 1px solid rgba(255,220,170,.18); box-shadow: none; }
+  .card.soon img { filter: grayscale(.3); opacity: .85; }
+  .card.soon .mini.off { background: rgba(255,255,255,.12); color: rgba(255,244,226,.75); }
   /* Bilgisayarda iki sütun: ilk sırada Traktör Sür ve Çizelim yan yana. */
   @media (min-width: 680px) {
     main { max-width: 680px; }
@@ -48,11 +51,13 @@
   .hint { margin-top: 18px; font-size: .9rem; opacity: .95; line-height: 1.4; }
 </style>
 <link rel="stylesheet" href="/valles.css">
-<style>body::before{opacity:.13;filter:brightness(0) invert(1);}</style>
+<style>body::before{opacity:.10;filter:brightness(0) invert(1);}</style>
 </head>
 <body>
+<!-- Ana sayfa kapağının simgesiz hâli (aynı betik, simge listesi boş: .MY MD/.../valles_gorsel.py). Kullanıcı
+     2026-12-22: "üstte tekrar uygulamaları gösterme, indirecek kişinin kafası karışmasın"; simgeler yalnızca kartlarda. -->
+<img class="hero" src="/assets/valles_kapak_simgesiz.jpg" alt="Valles Studio">
 <main>
-  <img class="logo" src="/assets/valles_logo.png" alt="Valles Studio">
   <h1>Valles Studio</h1>
   <p class="tag" id="tag">Ücretsiz uygulamalarımız · Android ve iPhone</p>
   <div class="cards" id="cards"></div>

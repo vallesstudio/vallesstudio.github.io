@@ -4,161 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Valles Studio — Ücretsiz indir (Android, iOS)</title>
-<meta name="description" content="Traktör Sür, Çizelim ve diğer ücretsiz uygulamalarımız: Android ve iPhone.">
+<!--
+  Eski adres (kanal/profil linkleri, eski paylaşımlar, uygulama içi linkler). Kullanıcı (2026-12-22): genel
+  indirme sayfası artık /download/; bu sayfa oraya yönlendirir. Paylaşım önizlemesi (og) burada da kalır,
+  çünkü bazı uygulamalar önizlemeyi yönlendirmeyi izlemeden bu sayfadan alır.
+-->
 <meta property="og:title" content="Traktör Sür 🚜 — Ücretsiz traktör oyunu">
 <meta property="og:description" content="Tarla sür, ekin yeşert, hasat yap! Çamura saplanınca çekici çağır.">
 <meta property="og:image" content="https://vallesstudio.github.io/traktor/indir/kapak.png">
-<meta property="og:url" content="https://vallesstudio.github.io/traktor/indir/">
+<meta property="og:url" content="https://vallesstudio.github.io/download/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="icon.png">
-<!--
-  Kanal ve profillerdeki genel indirme sayfası (adres eski Traktör sayfasıyla aynı kaldı, linkler bozulmasın).
-  Kullanıcı (2026-12-22): her uygulama aynı biçimde bir kart; Traktör Sür ve Çizelim ilk sırada yan yana,
-  yayında olmayanlar soluk ve altta.
--->
-<style>
-  :root { --orange: #ff7a1a; --dark: #2e2a26; }
-  * { box-sizing: border-box; }
-  body { margin: 0; min-height: 100vh; font-family: -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-         color: #fff; background: linear-gradient(#ff7a1a, #ffbe3c); display: flex; justify-content: center; text-align: center; }
-  main { width: 100%; max-width: 420px; padding: 28px 16px 40px; }
-  .logo { width: 96px; height: 96px; border-radius: 24px; box-shadow: 0 10px 28px rgba(120,50,0,.35); background: #fff; }
-  h1 { font-size: 1.9rem; margin: 14px 0 4px; text-shadow: 0 3px 0 rgba(150,70,10,.45); }
-  p.tag { font-size: 1.08rem; margin: 0 0 22px; line-height: 1.45; font-weight: 700; }
-  .cards { display: grid; grid-template-columns: 1fr; gap: 12px; }
-  .card { display: flex; flex-direction: column; gap: 12px; background: #fff; color: var(--dark); border-radius: 18px;
-          padding: 14px; box-shadow: 0 8px 20px rgba(120,50,0,.25); text-align: start; }
-  .card .head { display: flex; align-items: center; gap: 12px; }
-  .card img { width: 64px; height: 64px; border-radius: 15px; flex: none; box-shadow: 0 3px 8px rgba(0,0,0,.18); }
-  .card strong { font-size: 1.08rem; line-height: 1.25; }
-  .card .row { display: flex; gap: 8px; }
-  .mini { flex: 1; text-align: center; text-decoration: none; font-weight: 800; font-size: .95rem; padding: 10px 8px; border-radius: 11px; }
-  .mini.android { background: #ffd60a; color: #1b1b1b; box-shadow: 0 3px 0 #a86a00; }
-  .mini.ios { background: #0a66e8; color: #fff; box-shadow: 0 3px 0 #063c8c; }
-  a.mini:active { transform: translateY(2px); box-shadow: none; }
-  .mini.off { background: #ece7e1; color: #8a8178; cursor: default; font-weight: 700; }
-  .card.soon { opacity: .72; }
-  .card.soon img { filter: grayscale(.35); }
-  /* Bilgisayarda iki sütun: ilk sırada Traktör Sür ve Çizelim yan yana. */
-  @media (min-width: 680px) {
-    main { max-width: 680px; }
-    .cards { grid-template-columns: 1fr 1fr; }
-  }
-  .hint { margin-top: 18px; font-size: .9rem; opacity: .95; line-height: 1.4; }
-</style>
-<link rel="stylesheet" href="/valles.css">
-<style>body::before{opacity:.13;filter:brightness(0) invert(1);}</style>
+<link rel="canonical" href="https://vallesstudio.github.io/download/">
+<meta http-equiv="refresh" content="0; url=/download/">
+<script>location.replace('/download/' + location.search + location.hash);</script>
 </head>
 <body>
-<main>
-  <img class="logo" src="/assets/valles_logo.png" alt="Valles Studio">
-  <h1>Valles Studio</h1>
-  <p class="tag" id="tag">Ücretsiz uygulamalarımız · Android ve iPhone</p>
-  <div class="cards" id="cards"></div>
-  <div class="hint" id="hint"></div>
-  <footer class="valles"><a href="/"><img src="/assets/valles_logo.png" alt="Valles Studio"></a><span><a href="/"><strong>Valles Studio</strong></a> · <a href="mailto:vallesgamestudio@gmail.com">vallesgamestudio@gmail.com</a></span></footer>
-</main>
-<script>
-  // Uygulamalar (sıra = sayfadaki sıra; yayında olanlar her zaman öne).
-  // simge: mağaza simgesinin kopyası (store/icon/icon_512.png). play: Android paket adı, yalnızca Google Play'de
-  // yayındaysa yazılır. ios: App Store linki; yayından önce de yazılabilir: sayfa Apple'ın açık aramasına
-  // (itunes.apple.com/lookup) sorar, açılana kadar kartta "Yakında" görünür.
-  var UYG = [
-    { ad: { tr: 'Traktör Sür', en: 'Tractor Plow: Farm Driver' }, simge: '/assets/oyunlar/traktor.png',
-      play: 'com.kadiruce.traktor', ios: 'https://apps.apple.com/app/id6848572169' },
-    { ad: { tr: 'Çizelim: Fotoğrafı Çiz ve Boya', en: "Let's Draw: Photo to Coloring" }, simge: '/assets/oyunlar/cizelim.png',
-      play: 'com.kadiruce.cizelim', ios: 'https://apps.apple.com/app/id6848809734' },
-    { ad: { tr: 'Traktör Çekme Yarışı', en: 'Tractor Pull' }, simge: '/assets/oyunlar/traktor-cekme.png',
-      ios: 'https://apps.apple.com/app/id6848809574' },
-    { ad: { tr: 'Ekosistem: Doğa Dengesi', en: 'Ecosystem: Balance of Nature' }, simge: '/assets/oyunlar/ekosistem.png',
-      ios: 'https://apps.apple.com/app/id6848809534' },
-    { ad: { tr: 'Ördek Ailesi: Yavruları Topla', en: 'Duck Family: Gather Ducklings' }, simge: '/assets/oyunlar/ordek.png',
-      ios: 'https://apps.apple.com/app/id6848809209' },
-    { ad: { tr: 'Hafıza Dostları: Eşleştirme', en: 'Memory Pals: Matching' }, simge: '/assets/oyunlar/hafiza.png',
-      ios: 'https://apps.apple.com/app/id6848808910' }
-  ];
-
-  var T = {
-    tr: ['Ücretsiz uygulamalarımız · Android ve iPhone', 'Yakında', 'Açılmazsa sağ üstteki ⋯ menüsünden "Tarayıcıda aç"ı seçin.'],
-    en: ['Our free apps · Android & iPhone', 'Soon', 'If it doesn\'t open, tap ⋯ at the top right and choose "Open in browser".'],
-    de: ['Unsere kostenlosen Apps · Android & iPhone', 'Bald', 'Öffnet sich nichts? Oben rechts ⋯ → „Im Browser öffnen“.'],
-    fr: ['Nos applis gratuites · Android et iPhone', 'Bientôt', 'Si rien ne s\'ouvre : ⋯ en haut à droite → « Ouvrir dans le navigateur ».'],
-    es: ['Nuestras apps gratis · Android y iPhone', 'Pronto', 'Si no se abre, toca ⋯ arriba a la derecha → «Abrir en el navegador».'],
-    ar: ['تطبيقاتنا المجانية · Android و iPhone', 'قريبًا', 'إذا لم يفتح، اضغط ⋯ في الأعلى واختر «فتح في المتصفح».'],
-    ja: ['無料アプリ · Android・iPhone', '近日公開', '開かない場合は右上の ⋯ から「ブラウザで開く」を選んでください。'],
-    pt: ['Nossos apps grátis · Android e iPhone', 'Em breve', 'Se não abrir, toque em ⋯ no canto superior → "Abrir no navegador".'],
-    id: ['Aplikasi gratis kami · Android & iPhone', 'Segera', 'Jika tidak terbuka, ketuk ⋯ di kanan atas → "Buka di browser".']
-  };
-  var lang = (navigator.language || 'tr').toLowerCase().slice(0, 2);
-  if (lang === 'in') lang = 'id';
-  var t = T[lang] || T.en;
-  if (lang === 'ar') document.documentElement.dir = 'rtl';
-  document.documentElement.lang = T[lang] ? lang : 'en';
-  document.getElementById('tag').textContent = t[0];
-
-  var ua = navigator.userAgent || '';
-  var isAndroid = /Android/i.test(ua);
-  // Yeni iPad'ler kendini Mac olarak tanıtır; dokunmatik ekranından anlaşılır.
-  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
-  var inApp = /Instagram|FBAN|FBAV|FB_IAB|Line\/|TikTok|musical_ly|Snapchat/i.test(ua);
-  if (inApp && (isAndroid || isIOS)) document.getElementById('hint').textContent = t[2];
-
-  // Instagram/Facebook gibi uygulama içi tarayıcılar Android'de play.google.com linkinden Play Store'a
-  // geçemiyor; Android'in "intent" linki Play Store uygulamasını doğrudan açar, açamazsa web sayfasına düşer.
-  function playLink(paket) {
-    var web = 'https://play.google.com/store/apps/details?id=' + paket;
-    return isAndroid ? 'intent://details?id=' + paket +
-      '#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=' +
-      encodeURIComponent(web) + ';end' : web;
-  }
-  function ekle(anne, etiket, sinif, yazi) {
-    var e = document.createElement(etiket);
-    if (sinif) e.className = sinif;
-    if (yazi) e.textContent = yazi;
-    anne.appendChild(e);
-    return e;
-  }
-
-  var iosYayinda = {};
-  function iosNo(link) { var m = /id(\d+)/.exec(link || ''); return m ? m[1] : ''; }
-  // Sıra: en az bir mağazada yayında olanlar UYG sırasıyla, sonra hiç yayında olmayanlar (soluk).
-  function kartlar() {
-    var izgara = document.getElementById('cards');
-    izgara.innerHTML = '';
-    UYG.map(function (o, i) {
-      var a = !!o.play, s = !!(o.ios && iosYayinda[iosNo(o.ios)]);
-      return { o: o, a: a, s: s, var: a || s, i: i };
-    }).sort(function (x, y) { return (y.var - x.var) || (x.i - y.i); }).forEach(function (k) {
-      var kart = ekle(izgara, 'div', 'card' + (k.var ? '' : ' soon'));
-      var bas = ekle(kart, 'div', 'head');
-      var resim = ekle(bas, 'img');
-      resim.src = k.o.simge;
-      resim.alt = '';
-      ekle(bas, 'strong', '', k.o.ad[lang] || k.o.ad.en);
-      var dugmeler = [
-        k.a ? ['mini android', 'Android', playLink(k.o.play)] : ['mini off', 'Android · ' + t[1]],
-        k.s ? ['mini ios', 'iPhone', k.o.ios] : ['mini off', 'iPhone · ' + t[1]]
-      ];
-      // Telefonun kendi mağazası önde.
-      if (isIOS) dugmeler.reverse();
-      var sira = ekle(kart, 'div', 'row');
-      dugmeler.forEach(function (d) {
-        if (d[2]) ekle(sira, 'a', d[0], d[1]).href = d[2];
-        else ekle(sira, 'span', d[0], d[1]);
-      });
-    });
-  }
-  kartlar();   // önce App Store'u bilmeden; cevap gelince yeniden dizilir
-  var nolar = UYG.map(function (o) { return iosNo(o.ios); }).filter(Boolean);
-  window.iosCevap = function (r) {
-    (r && r.results || []).forEach(function (x) { iosYayinda[String(x.trackId)] = true; });
-    kartlar();
-  };
-  var sor = document.createElement('script');
-  sor.async = true;
-  sor.src = 'https://itunes.apple.com/lookup?id=' + nolar.join(',') + '&callback=iosCevap';
-  document.body.appendChild(sor);
-</script>
+<p><a href="/download/">vallesstudio.github.io/download</a></p>
 </body>
 </html>

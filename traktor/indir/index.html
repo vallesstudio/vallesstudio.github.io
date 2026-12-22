@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Traktör Sür — Ücretsiz indir (Android, iOS)</title>
-<meta name="description" content="Traktör sür, tarla sür, hasat yap! Ücretsiz traktör oyunu.">
+<title>Valles Studio — Ücretsiz indir (Android, iOS)</title>
+<meta name="description" content="Traktör Sür, Çizelim ve diğer ücretsiz uygulamalarımız: Android ve iPhone.">
 <meta property="og:title" content="Traktör Sür 🚜 — Ücretsiz traktör oyunu">
 <meta property="og:description" content="Tarla sür, ekin yeşert, hasat yap! Çamura saplanınca çekici çağır.">
 <meta property="og:image" content="https://vallesstudio.github.io/traktor/indir/kapak.png">
@@ -12,28 +12,20 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.png">
+<!--
+  Kanal ve profillerdeki genel indirme sayfası (adres eski Traktör sayfasıyla aynı kaldı, linkler bozulmasın).
+  Kullanıcı (2026-12-22): her uygulama aynı biçimde bir kart; Traktör Sür ve Çizelim ilk sırada yan yana,
+  yayında olmayanlar soluk ve altta.
+-->
 <style>
   :root { --orange: #ff7a1a; --dark: #2e2a26; }
   * { box-sizing: border-box; }
   body { margin: 0; min-height: 100vh; font-family: -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-         color: #fff; background: linear-gradient(#ff7a1a, #ffbe3c); display: flex; align-items: center; justify-content: center; text-align: center; }
-  main { width: 100%; max-width: 420px; padding: 32px 16px 40px; }
-  .icon { width: 132px; height: 132px; border-radius: 30px; box-shadow: 0 10px 28px rgba(120,50,0,.35); }
-  h1 { font-size: 2rem; margin: 18px 0 6px; text-shadow: 0 3px 0 rgba(150,70,10,.45); }
-  p.tag { font-size: 1.1rem; margin: 0 0 22px; line-height: 1.45; }
-  /* Kullanıcı (2026-12-22): ekran görüntüsü küçük; asıl yer uygulama kartlarına kalsın. */
-  .shot { width: 46%; max-width: 170px; border-radius: 16px; border: 4px solid rgba(255,255,255,.9);
-          box-shadow: 0 8px 20px rgba(120,50,0,.3); margin: 20px 0 0; }
-  .stores { display: flex; flex-direction: column; gap: 14px; }
-  .btn { display: block; text-decoration: none; padding: 13px 18px 15px; border-radius: 16px; line-height: 1.25; }
-  .btn b { display: block; font-size: 1.5rem; font-weight: 800; }
-  .btn span { display: block; font-size: 1.02rem; font-weight: 700; }
-  .android { background: #ffd60a; color: #1b1b1b; box-shadow: 0 6px 0 #a86a00; }
-  .ios { background: #0a66e8; color: #fff; box-shadow: 0 6px 0 #063c8c; }
-  a.btn:active { transform: translateY(3px); box-shadow: 0 3px 0 rgba(0,0,0,.35); }
-  .soon { background: #4d7fc4; box-shadow: none; cursor: default; }
-  h2 { font-size: 1.25rem; margin: 34px 0 12px; }
-  /* Uygulama kartları (kullanıcı 2026-12-22): simge, ad, mağaza düğmeleri; yayında olanlar üstte. */
+         color: #fff; background: linear-gradient(#ff7a1a, #ffbe3c); display: flex; justify-content: center; text-align: center; }
+  main { width: 100%; max-width: 420px; padding: 28px 16px 40px; }
+  .logo { width: 96px; height: 96px; border-radius: 24px; box-shadow: 0 10px 28px rgba(120,50,0,.35); background: #fff; }
+  h1 { font-size: 1.9rem; margin: 14px 0 4px; text-shadow: 0 3px 0 rgba(150,70,10,.45); }
+  p.tag { font-size: 1.08rem; margin: 0 0 22px; line-height: 1.45; font-weight: 700; }
   .cards { display: grid; grid-template-columns: 1fr; gap: 12px; }
   .card { display: flex; flex-direction: column; gap: 12px; background: #fff; color: var(--dark); border-radius: 18px;
           padding: 14px; box-shadow: 0 8px 20px rgba(120,50,0,.25); text-align: start; }
@@ -41,126 +33,62 @@
   .card img { width: 64px; height: 64px; border-radius: 15px; flex: none; box-shadow: 0 3px 8px rgba(0,0,0,.18); }
   .card strong { font-size: 1.08rem; line-height: 1.25; }
   .card .row { display: flex; gap: 8px; }
-  .mini { flex: 1; text-align: center; text-decoration: none; font-weight: 800; font-size: .95rem; padding: 10px 8px;
-          border-radius: 11px; box-shadow: none; }
-  .mini.android { box-shadow: 0 3px 0 #a86a00; }
-  .mini.ios { box-shadow: 0 3px 0 #063c8c; }
-  .mini.off { background: #ece7e1; color: #8a8178; box-shadow: none; cursor: default; font-weight: 700; }
+  .mini { flex: 1; text-align: center; text-decoration: none; font-weight: 800; font-size: .95rem; padding: 10px 8px; border-radius: 11px; }
+  .mini.android { background: #ffd60a; color: #1b1b1b; box-shadow: 0 3px 0 #a86a00; }
+  .mini.ios { background: #0a66e8; color: #fff; box-shadow: 0 3px 0 #063c8c; }
+  a.mini:active { transform: translateY(2px); box-shadow: none; }
+  .mini.off { background: #ece7e1; color: #8a8178; cursor: default; font-weight: 700; }
   .card.soon { opacity: .72; }
   .card.soon img { filter: grayscale(.35); }
-  /* Bilgisayarda iki düğme yan yana. */
+  /* Bilgisayarda iki sütun: ilk sırada Traktör Sür ve Çizelim yan yana. */
   @media (min-width: 680px) {
-    main { max-width: 640px; }
-    .stores { flex-direction: row; }
-    .stores .btn { flex: 1; }
+    main { max-width: 680px; }
     .cards { grid-template-columns: 1fr 1fr; }
   }
-  .free { margin-top: 12px; font-weight: 700; }
-  .hint { margin-top: 22px; font-size: .9rem; opacity: .9; line-height: 1.4; }
+  .hint { margin-top: 18px; font-size: .9rem; opacity: .95; line-height: 1.4; }
 </style>
 <link rel="stylesheet" href="/valles.css">
-<style>body::before{opacity:.13;filter:brightness(0) invert(1);}
-  /* valles.css'teki açık bölüm zemini kartların arkasında gereksiz; başlık turuncu zeminde okunsun. */
-  #diger { background-color: transparent !important; }</style>
+<style>body::before{opacity:.13;filter:brightness(0) invert(1);}</style>
 </head>
 <body>
 <main>
-  <img class="icon" src="icon.png" alt="Traktör Sür">
-  <h1 id="title">Traktör Sür</h1>
-  <p class="tag" id="tag">Tarla sür, ekin yeşert, hasat yap! Çamura saplanınca çekici çağır 🚜</p>
-  <div class="stores" id="stores">
-    <a class="btn android" id="android" href="https://play.google.com/store/apps/details?id=com.kadiruce.traktor"><b>Android</b><span id="androidText">Google Play'den ücretsiz indir</span></a>
-    <a class="btn ios soon" id="ios"><b>iOS · iPhone</b><span id="iosText">Çok yakında App Store'da</span></a>
-  </div>
-  <div class="free" id="free">Ücretsiz · İnternetsiz de oynanır</div>
-  <img class="shot" id="shot" src="kapak.png" alt="">
+  <img class="logo" src="/assets/valles_logo.png" alt="Valles Studio">
+  <h1>Valles Studio</h1>
+  <p class="tag" id="tag">Ücretsiz uygulamalarımız · Android ve iPhone</p>
+  <div class="cards" id="cards"></div>
   <div class="hint" id="hint"></div>
-  <section id="diger"></section>
   <footer class="valles"><a href="/"><img src="/assets/valles_logo.png" alt="Valles Studio"></a><span><a href="/"><strong>Valles Studio</strong></a> · <a href="mailto:vallesgamestudio@gmail.com">vallesgamestudio@gmail.com</a></span></footer>
 </main>
 <script>
-  // Instagram/Facebook gibi uygulama içi tarayıcılar Android'de play.google.com
-  // linkinden Play Store'a geçemiyor; Android'in "intent" linki ise Play Store
-  // uygulamasını doğrudan açar, açamazsa web sayfasına düşer.
-  var PKG = 'com.kadiruce.traktor';
-  // App Store linki. Oyun orada yayınlanana kadar link 404 verir; bu yüzden sayfa Apple'ın
-  // herkese açık aramasına sorar (itunes.apple.com/lookup): oyun yayındaysa mavi düğme
-  // kendiliğinden açılır, değilse "Çok yakında" yazar. Yayından sonra IOS_ACIK = true yapılır,
-  // böylece sorguya gerek kalmaz.
-  var IOS_ID = '6848572169';
-  var IOS_WEB = 'https://apps.apple.com/app/id' + IOS_ID;
-  var IOS_ACIK = false;
-
-  // Diğer oyunlar (sayfanın altındaki liste; boşken bölüm görünmez).
-  // simge: oyunun mağaza simgesinin kopyası (store/icon/icon_512.png). play: Android paket adı. ios: App Store linki.
-  // "play" yalnızca Google Play'de yayındaysa yazılır. "ios" yayından önce de yazılabilir: App Store'da
-  // açılana kadar kartta "Yakında" görünür (sayfa Apple'a sorar). Örnek:
-  //   { ad: { tr: 'Ördek Ailesi', en: 'Duck Family' }, simge: 'ordek.png',
-  //     play: 'com.kadiruce.ordek', ios: 'https://apps.apple.com/app/id…' },
-  var DIGER = [
-  {
-    "ad": {
-      "tr": "Traktör Çekme Yarışı",
-      "en": "Tractor Pull"
-    },
-    "simge": "/assets/oyunlar/traktor-cekme.png",
-    "ios": "https://apps.apple.com/app/id6848809574"
-  },
-  {
-    "ad": {
-      "tr": "Ekosistem: Doğa Dengesi",
-      "en": "Ecosystem: Balance of Nature"
-    },
-    "simge": "/assets/oyunlar/ekosistem.png",
-    "ios": "https://apps.apple.com/app/id6848809534"
-  },
-  {
-    "ad": {
-      "tr": "Ördek Ailesi: Yavruları Topla",
-      "en": "Duck Family: Gather Ducklings"
-    },
-    "simge": "/assets/oyunlar/ordek.png",
-    "ios": "https://apps.apple.com/app/id6848809209"
-  },
-  {
-    "ad": {
-      "tr": "Hafıza Dostları: Eşleştirme",
-      "en": "Memory Pals: Matching"
-    },
-    "simge": "/assets/oyunlar/hafiza.png",
-    "ios": "https://apps.apple.com/app/id6848808910"
-  },
-  {
-    "ad": {
-      "tr": "Çizelim: Fotoğrafı Çiz ve Boya",
-      "en": "Let's Draw: Photo to Coloring"
-    },
-    "simge": "/assets/oyunlar/cizelim.png",
-    "play": "com.kadiruce.cizelim",
-    "ios": "https://apps.apple.com/app/id6848809734"
-  }
-];
-  var DIGER_BASLIK = {
-    tr: 'Diğer oyunlarımız', en: 'More games', de: 'Weitere Spiele', fr: 'Nos autres jeux',
-    es: 'Más juegos', ar: 'ألعاب أخرى', ja: 'ほかのゲーム', pt: 'Mais jogos', id: 'Game lainnya'
-  };
-
-  var ua = navigator.userAgent || '';
-  var isAndroid = /Android/i.test(ua);
-  // Yeni iPad'ler kendini Mac olarak tanıtır; dokunmatik ekranından anlaşılır.
-  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
-  var inApp = /Instagram|FBAN|FBAV|FB_IAB|Line\/|TikTok|musical_ly|Snapchat/i.test(ua);
+  // Uygulamalar (sıra = sayfadaki sıra; yayında olanlar her zaman öne).
+  // simge: mağaza simgesinin kopyası (store/icon/icon_512.png). play: Android paket adı, yalnızca Google Play'de
+  // yayındaysa yazılır. ios: App Store linki; yayından önce de yazılabilir: sayfa Apple'ın açık aramasına
+  // (itunes.apple.com/lookup) sorar, açılana kadar kartta "Yakında" görünür.
+  var UYG = [
+    { ad: { tr: 'Traktör Sür', en: 'Tractor Plow: Farm Driver' }, simge: '/assets/oyunlar/traktor.png',
+      play: 'com.kadiruce.traktor', ios: 'https://apps.apple.com/app/id6848572169' },
+    { ad: { tr: 'Çizelim: Fotoğrafı Çiz ve Boya', en: "Let's Draw: Photo to Coloring" }, simge: '/assets/oyunlar/cizelim.png',
+      play: 'com.kadiruce.cizelim', ios: 'https://apps.apple.com/app/id6848809734' },
+    { ad: { tr: 'Traktör Çekme Yarışı', en: 'Tractor Pull' }, simge: '/assets/oyunlar/traktor-cekme.png',
+      ios: 'https://apps.apple.com/app/id6848809574' },
+    { ad: { tr: 'Ekosistem: Doğa Dengesi', en: 'Ecosystem: Balance of Nature' }, simge: '/assets/oyunlar/ekosistem.png',
+      ios: 'https://apps.apple.com/app/id6848809534' },
+    { ad: { tr: 'Ördek Ailesi: Yavruları Topla', en: 'Duck Family: Gather Ducklings' }, simge: '/assets/oyunlar/ordek.png',
+      ios: 'https://apps.apple.com/app/id6848809209' },
+    { ad: { tr: 'Hafıza Dostları: Eşleştirme', en: 'Memory Pals: Matching' }, simge: '/assets/oyunlar/hafiza.png',
+      ios: 'https://apps.apple.com/app/id6848808910' }
+  ];
 
   var T = {
-    tr: ['Tarla sür, ekin yeşert, hasat yap! Çamura saplanınca çekici çağır 🚜', "Google Play'den ücretsiz indir", 'Ücretsiz · İnternetsiz de oynanır', 'Açılmazsa sağ üstteki ⋯ menüsünden "Tarayıcıda aç"ı seçin.', "App Store'dan ücretsiz indir", "Çok yakında App Store'da"],
-    en: ['Plow fields, grow crops & harvest! Stuck in the mud? Call the tow tractor 🚜', 'Download free on Google Play', 'Free · Plays offline too', 'If it doesn\'t open, tap ⋯ at the top right and choose "Open in browser".', 'Download free on the App Store', 'Coming soon to the App Store'],
-    de: ['Pflügen, Ernte wachsen lassen, ernten! Festgefahren? Ruf den Abschlepper 🚜', 'Kostenlos bei Google Play laden', 'Kostenlos · Auch offline spielbar', 'Öffnet sich nichts? Oben rechts ⋯ → „Im Browser öffnen“.', 'Kostenlos im App Store laden', 'Bald im App Store'],
-    fr: ['Laboure, fais pousser, récolte ! Embourbé ? Appelle la dépanneuse 🚜', 'Télécharger gratuitement sur Google Play', 'Gratuit · Jouable hors ligne', 'Si rien ne s\'ouvre : ⋯ en haut à droite → « Ouvrir dans le navigateur ».', "Télécharger gratuitement sur l'App Store", "Bientôt sur l'App Store"],
-    es: ['¡Ara, cultiva y cosecha! ¿Atascado? ¡Llama a la grúa! 🚜', 'Descargar gratis en Google Play', 'Gratis · También sin conexión', 'Si no se abre, toca ⋯ arriba a la derecha → «Abrir en el navegador».', 'Descargar gratis en el App Store', 'Próximamente en el App Store'],
-    ar: ['احرث وازرع واحصد! علقت في الوحل؟ اطلب جرار السحب 🚜', 'حمّلها مجانًا من Google Play', 'مجاني · يعمل بدون إنترنت', 'إذا لم يفتح، اضغط ⋯ في الأعلى واختر «فتح في المتصفح».', 'حمّلها مجانًا من App Store', 'قريبًا على App Store'],
-    ja: ['畑を耕して、作物を育てて、収穫しよう！泥にはまったらけん引トラクターを呼ぼう 🚜', 'Google Play で無料ダウンロード', '無料・オフラインでも遊べる', '開かない場合は右上の ⋯ から「ブラウザで開く」を選んでください。', 'App Store で無料ダウンロード', 'App Store で近日公開'],
-    pt: ['Are, cultive e colha! Atolou? Chame o trator de reboque 🚜', 'Baixe grátis no Google Play', 'Grátis · Joga offline também', 'Se não abrir, toque em ⋯ no canto superior → "Abrir no navegador".', 'Baixe grátis na App Store', 'Em breve na App Store'],
-    id: ['Bajak, tanam, dan panen! Terjebak lumpur? Panggil traktor penarik 🚜', 'Unduh gratis di Google Play', 'Gratis · Bisa dimainkan offline', 'Jika tidak terbuka, ketuk ⋯ di kanan atas → "Buka di browser".', 'Unduh gratis di App Store', 'Segera hadir di App Store']
+    tr: ['Ücretsiz uygulamalarımız · Android ve iPhone', 'Yakında', 'Açılmazsa sağ üstteki ⋯ menüsünden "Tarayıcıda aç"ı seçin.'],
+    en: ['Our free apps · Android & iPhone', 'Soon', 'If it doesn\'t open, tap ⋯ at the top right and choose "Open in browser".'],
+    de: ['Unsere kostenlosen Apps · Android & iPhone', 'Bald', 'Öffnet sich nichts? Oben rechts ⋯ → „Im Browser öffnen“.'],
+    fr: ['Nos applis gratuites · Android et iPhone', 'Bientôt', 'Si rien ne s\'ouvre : ⋯ en haut à droite → « Ouvrir dans le navigateur ».'],
+    es: ['Nuestras apps gratis · Android y iPhone', 'Pronto', 'Si no se abre, toca ⋯ arriba a la derecha → «Abrir en el navegador».'],
+    ar: ['تطبيقاتنا المجانية · Android و iPhone', 'قريبًا', 'إذا لم يفتح، اضغط ⋯ في الأعلى واختر «فتح في المتصفح».'],
+    ja: ['無料アプリ · Android・iPhone', '近日公開', '開かない場合は右上の ⋯ から「ブラウザで開く」を選んでください。'],
+    pt: ['Nossos apps grátis · Android e iPhone', 'Em breve', 'Se não abrir, toque em ⋯ no canto superior → "Abrir no navegador".'],
+    id: ['Aplikasi gratis kami · Android & iPhone', 'Segera', 'Jika tidak terbuka, ketuk ⋯ di kanan atas → "Buka di browser".']
   };
   var lang = (navigator.language || 'tr').toLowerCase().slice(0, 2);
   if (lang === 'in') lang = 'id';
@@ -168,39 +96,22 @@
   if (lang === 'ar') document.documentElement.dir = 'rtl';
   document.documentElement.lang = T[lang] ? lang : 'en';
   document.getElementById('tag').textContent = t[0];
-  document.getElementById('androidText').textContent = t[1];
-  document.getElementById('iosText').textContent = t[5];
-  document.getElementById('free').textContent = t[2];
-  document.getElementById('shot').src = 'kapak_' + (T[lang] ? lang : 'en') + '.png';
 
-  var android = document.getElementById('android');
-  var ios = document.getElementById('ios');
-  function ipucu() { if (inApp) document.getElementById('hint').textContent = t[3]; }
-  function iosAc() {
-    ios.href = IOS_WEB;
-    ios.classList.remove('soon');
-    document.getElementById('iosText').textContent = t[4];
-    if (isIOS) ipucu();
-  }
-  if (IOS_ACIK) iosAc();
-  else {
-    window.iosSonuc = function (r) { if (r && r.resultCount > 0) iosAc(); };
-    var sor = document.createElement('script');
-    sor.async = true;
-    sor.src = 'https://itunes.apple.com/lookup?id=' + IOS_ID + '&callback=iosSonuc';
-    document.body.appendChild(sor);
-  }
+  var ua = navigator.userAgent || '';
+  var isAndroid = /Android/i.test(ua);
+  // Yeni iPad'ler kendini Mac olarak tanıtır; dokunmatik ekranından anlaşılır.
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+  var inApp = /Instagram|FBAN|FBAV|FB_IAB|Line\/|TikTok|musical_ly|Snapchat/i.test(ua);
+  if (inApp && (isAndroid || isIOS)) document.getElementById('hint').textContent = t[2];
+
+  // Instagram/Facebook gibi uygulama içi tarayıcılar Android'de play.google.com linkinden Play Store'a
+  // geçemiyor; Android'in "intent" linki Play Store uygulamasını doğrudan açar, açamazsa web sayfasına düşer.
   function playLink(paket) {
     var web = 'https://play.google.com/store/apps/details?id=' + paket;
     return isAndroid ? 'intent://details?id=' + paket +
       '#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=' +
       encodeURIComponent(web) + ';end' : web;
   }
-  android.href = playLink(PKG);
-  // Telefonun kendi mağazası üstte durur.
-  if (isIOS) document.getElementById('stores').insertBefore(ios, android);
-  if (isAndroid) ipucu();
-
   function ekle(anne, etiket, sinif, yazi) {
     var e = document.createElement(etiket);
     if (sinif) e.className = sinif;
@@ -208,33 +119,28 @@
     anne.appendChild(e);
     return e;
   }
-  // Kartlar (kullanıcı 2026-12-22): her uygulama bir kart; yayında olan mağaza düğme, olmayan "Yakında".
-  // App Store durumu Apple'ın açık aramasından (itunes.apple.com/lookup) öğrenilir; "play" yazılıysa
-  // Android yayında sayılır. Sıra: iki mağazada yayında olanlar, sonra tek mağazada, en altta hiç olmayanlar.
-  var YAKINDA = { tr: 'Yakında', en: 'Soon', de: 'Bald', fr: 'Bientôt', es: 'Pronto', ar: 'قريبًا',
-                  ja: '近日公開', pt: 'Em breve', id: 'Segera' };
+
   var iosYayinda = {};
   function iosNo(link) { var m = /id(\d+)/.exec(link || ''); return m ? m[1] : ''; }
+  // Sıra: en az bir mağazada yayında olanlar UYG sırasıyla, sonra hiç yayında olmayanlar (soluk).
   function kartlar() {
-    var kutu = document.getElementById('diger');
-    kutu.innerHTML = '';
-    ekle(kutu, 'h2', '', DIGER_BASLIK[lang] || DIGER_BASLIK.en);
-    var izgara = ekle(kutu, 'div', 'cards');
-    var yakin = YAKINDA[lang] || YAKINDA.en;
-    DIGER.map(function (o, i) {
+    var izgara = document.getElementById('cards');
+    izgara.innerHTML = '';
+    UYG.map(function (o, i) {
       var a = !!o.play, s = !!(o.ios && iosYayinda[iosNo(o.ios)]);
-      return { o: o, a: a, s: s, puan: (a ? 1 : 0) + (s ? 1 : 0), i: i };
-    }).sort(function (x, y) { return y.puan - x.puan || x.i - y.i; }).forEach(function (k) {
-      var kart = ekle(izgara, 'div', 'card' + (k.puan ? '' : ' soon'));
+      return { o: o, a: a, s: s, var: a || s, i: i };
+    }).sort(function (x, y) { return (y.var - x.var) || (x.i - y.i); }).forEach(function (k) {
+      var kart = ekle(izgara, 'div', 'card' + (k.var ? '' : ' soon'));
       var bas = ekle(kart, 'div', 'head');
       var resim = ekle(bas, 'img');
       resim.src = k.o.simge;
       resim.alt = '';
       ekle(bas, 'strong', '', k.o.ad[lang] || k.o.ad.en);
       var dugmeler = [
-        k.a ? ['mini android', 'Android', playLink(k.o.play)] : ['mini off', 'Android · ' + yakin],
-        k.s ? ['mini ios', 'iPhone', k.o.ios] : ['mini off', 'iPhone · ' + yakin]
+        k.a ? ['mini android', 'Android', playLink(k.o.play)] : ['mini off', 'Android · ' + t[1]],
+        k.s ? ['mini ios', 'iPhone', k.o.ios] : ['mini off', 'iPhone · ' + t[1]]
       ];
+      // Telefonun kendi mağazası önde.
       if (isIOS) dugmeler.reverse();
       var sira = ekle(kart, 'div', 'row');
       dugmeler.forEach(function (d) {
@@ -243,20 +149,16 @@
       });
     });
   }
-  if (DIGER.length) {
-    kartlar();   // önce App Store'u bilmeden; cevap gelince yeniden dizilir
-    var nolar = DIGER.map(function (o) { return iosNo(o.ios); }).filter(Boolean);
-    if (nolar.length) {
-      window.digerIos = function (r) {
-        (r && r.results || []).forEach(function (x) { iosYayinda[String(x.trackId)] = true; });
-        kartlar();
-      };
-      var sor2 = document.createElement('script');
-      sor2.async = true;
-      sor2.src = 'https://itunes.apple.com/lookup?id=' + nolar.join(',') + '&callback=digerIos';
-      document.body.appendChild(sor2);
-    }
-  }
+  kartlar();   // önce App Store'u bilmeden; cevap gelince yeniden dizilir
+  var nolar = UYG.map(function (o) { return iosNo(o.ios); }).filter(Boolean);
+  window.iosCevap = function (r) {
+    (r && r.results || []).forEach(function (x) { iosYayinda[String(x.trackId)] = true; });
+    kartlar();
+  };
+  var sor = document.createElement('script');
+  sor.async = true;
+  sor.src = 'https://itunes.apple.com/lookup?id=' + nolar.join(',') + '&callback=iosCevap';
+  document.body.appendChild(sor);
 </script>
 </body>
 </html>

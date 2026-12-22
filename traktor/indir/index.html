@@ -21,8 +21,9 @@
   .icon { width: 132px; height: 132px; border-radius: 30px; box-shadow: 0 10px 28px rgba(120,50,0,.35); }
   h1 { font-size: 2rem; margin: 18px 0 6px; text-shadow: 0 3px 0 rgba(150,70,10,.45); }
   p.tag { font-size: 1.1rem; margin: 0 0 22px; line-height: 1.45; }
-  .shot { width: 78%; max-width: 300px; border-radius: 22px; border: 6px solid rgba(255,255,255,.9);
-          box-shadow: 0 10px 28px rgba(120,50,0,.35); margin: 24px 0 0; }
+  /* Kullanıcı (2026-12-22): ekran görüntüsü küçük; asıl yer uygulama kartlarına kalsın. */
+  .shot { width: 46%; max-width: 170px; border-radius: 16px; border: 4px solid rgba(255,255,255,.9);
+          box-shadow: 0 8px 20px rgba(120,50,0,.3); margin: 20px 0 0; }
   .stores { display: flex; flex-direction: column; gap: 14px; }
   .btn { display: block; text-decoration: none; padding: 13px 18px 15px; border-radius: 16px; line-height: 1.25; }
   .btn b { display: block; font-size: 1.5rem; font-weight: 800; }
@@ -32,21 +33,35 @@
   a.btn:active { transform: translateY(3px); box-shadow: 0 3px 0 rgba(0,0,0,.35); }
   .soon { background: #4d7fc4; box-shadow: none; cursor: default; }
   h2 { font-size: 1.25rem; margin: 34px 0 12px; }
-  .game { display: flex; align-items: center; gap: 10px; background: rgba(120,50,0,.28); border-radius: 16px; padding: 10px 12px; margin-top: 10px; text-align: start; }
-  .game img { width: 52px; height: 52px; border-radius: 13px; }
-  .game strong { flex: 1; line-height: 1.2; }
-  .mini { text-decoration: none; font-weight: 800; font-size: .95rem; padding: 10px 12px; border-radius: 11px; box-shadow: none; }
+  /* Uygulama kartları (kullanıcı 2026-12-22): simge, ad, mağaza düğmeleri; yayında olanlar üstte. */
+  .cards { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  .card { display: flex; flex-direction: column; gap: 12px; background: #fff; color: var(--dark); border-radius: 18px;
+          padding: 14px; box-shadow: 0 8px 20px rgba(120,50,0,.25); text-align: start; }
+  .card .head { display: flex; align-items: center; gap: 12px; }
+  .card img { width: 64px; height: 64px; border-radius: 15px; flex: none; box-shadow: 0 3px 8px rgba(0,0,0,.18); }
+  .card strong { font-size: 1.08rem; line-height: 1.25; }
+  .card .row { display: flex; gap: 8px; }
+  .mini { flex: 1; text-align: center; text-decoration: none; font-weight: 800; font-size: .95rem; padding: 10px 8px;
+          border-radius: 11px; box-shadow: none; }
+  .mini.android { box-shadow: 0 3px 0 #a86a00; }
+  .mini.ios { box-shadow: 0 3px 0 #063c8c; }
+  .mini.off { background: #ece7e1; color: #8a8178; box-shadow: none; cursor: default; font-weight: 700; }
+  .card.soon { opacity: .72; }
+  .card.soon img { filter: grayscale(.35); }
   /* Bilgisayarda iki düğme yan yana. */
   @media (min-width: 680px) {
     main { max-width: 640px; }
     .stores { flex-direction: row; }
     .stores .btn { flex: 1; }
+    .cards { grid-template-columns: 1fr 1fr; }
   }
   .free { margin-top: 12px; font-weight: 700; }
   .hint { margin-top: 22px; font-size: .9rem; opacity: .9; line-height: 1.4; }
 </style>
 <link rel="stylesheet" href="/valles.css">
-<style>body::before{opacity:.13;filter:brightness(0) invert(1);}</style>
+<style>body::before{opacity:.13;filter:brightness(0) invert(1);}
+  /* valles.css'teki açık bölüm zemini kartların arkasında gereksiz; başlık turuncu zeminde okunsun. */
+  #diger { background-color: transparent !important; }</style>
 </head>
 <body>
 <main>
@@ -78,7 +93,8 @@
 
   // Diğer oyunlar (sayfanın altındaki liste; boşken bölüm görünmez).
   // simge: oyunun mağaza simgesinin kopyası (store/icon/icon_512.png). play: Android paket adı. ios: App Store linki.
-  // Olmayan mağazanın satırı yazılmaz, düğmesi de çıkmaz. Örnek:
+  // "play" yalnızca Google Play'de yayındaysa yazılır. "ios" yayından önce de yazılabilir: App Store'da
+  // açılana kadar kartta "Yakında" görünür (sayfa Apple'a sorar). Örnek:
   //   { ad: { tr: 'Ördek Ailesi', en: 'Duck Family' }, simge: 'ordek.png',
   //     play: 'com.kadiruce.ordek', ios: 'https://apps.apple.com/app/id…' },
   var DIGER = [
@@ -192,21 +208,54 @@
     anne.appendChild(e);
     return e;
   }
-  if (DIGER.length) {
+  // Kartlar (kullanıcı 2026-12-22): her uygulama bir kart; yayında olan mağaza düğme, olmayan "Yakında".
+  // App Store durumu Apple'ın açık aramasından (itunes.apple.com/lookup) öğrenilir; "play" yazılıysa
+  // Android yayında sayılır. Sıra: iki mağazada yayında olanlar, sonra tek mağazada, en altta hiç olmayanlar.
+  var YAKINDA = { tr: 'Yakında', en: 'Soon', de: 'Bald', fr: 'Bientôt', es: 'Pronto', ar: 'قريبًا',
+                  ja: '近日公開', pt: 'Em breve', id: 'Segera' };
+  var iosYayinda = {};
+  function iosNo(link) { var m = /id(\d+)/.exec(link || ''); return m ? m[1] : ''; }
+  function kartlar() {
     var kutu = document.getElementById('diger');
+    kutu.innerHTML = '';
     ekle(kutu, 'h2', '', DIGER_BASLIK[lang] || DIGER_BASLIK.en);
-    DIGER.forEach(function (o) {
-      var satir = ekle(kutu, 'div', 'game');
-      var resim = ekle(satir, 'img');
-      resim.src = o.simge;
+    var izgara = ekle(kutu, 'div', 'cards');
+    var yakin = YAKINDA[lang] || YAKINDA.en;
+    DIGER.map(function (o, i) {
+      var a = !!o.play, s = !!(o.ios && iosYayinda[iosNo(o.ios)]);
+      return { o: o, a: a, s: s, puan: (a ? 1 : 0) + (s ? 1 : 0), i: i };
+    }).sort(function (x, y) { return y.puan - x.puan || x.i - y.i; }).forEach(function (k) {
+      var kart = ekle(izgara, 'div', 'card' + (k.puan ? '' : ' soon'));
+      var bas = ekle(kart, 'div', 'head');
+      var resim = ekle(bas, 'img');
+      resim.src = k.o.simge;
       resim.alt = '';
-      ekle(satir, 'strong', '', o.ad[lang] || o.ad.en);
-      var dugmeler = [];
-      if (o.play) dugmeler.push(['mini android', 'Android', playLink(o.play)]);
-      if (o.ios) dugmeler.push(['mini ios', 'iOS', o.ios]);
+      ekle(bas, 'strong', '', k.o.ad[lang] || k.o.ad.en);
+      var dugmeler = [
+        k.a ? ['mini android', 'Android', playLink(k.o.play)] : ['mini off', 'Android · ' + yakin],
+        k.s ? ['mini ios', 'iPhone', k.o.ios] : ['mini off', 'iPhone · ' + yakin]
+      ];
       if (isIOS) dugmeler.reverse();
-      dugmeler.forEach(function (d) { ekle(satir, 'a', d[0], d[1]).href = d[2]; });
+      var sira = ekle(kart, 'div', 'row');
+      dugmeler.forEach(function (d) {
+        if (d[2]) ekle(sira, 'a', d[0], d[1]).href = d[2];
+        else ekle(sira, 'span', d[0], d[1]);
+      });
     });
+  }
+  if (DIGER.length) {
+    kartlar();   // önce App Store'u bilmeden; cevap gelince yeniden dizilir
+    var nolar = DIGER.map(function (o) { return iosNo(o.ios); }).filter(Boolean);
+    if (nolar.length) {
+      window.digerIos = function (r) {
+        (r && r.results || []).forEach(function (x) { iosYayinda[String(x.trackId)] = true; });
+        kartlar();
+      };
+      var sor2 = document.createElement('script');
+      sor2.async = true;
+      sor2.src = 'https://itunes.apple.com/lookup?id=' + nolar.join(',') + '&callback=digerIos';
+      document.body.appendChild(sor2);
+    }
   }
 </script>
 </body>

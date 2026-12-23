@@ -14,7 +14,7 @@
 <link rel="icon" href="/favicon.png">
 <!--
   Kanal ve profillerdeki genel indirme sayfası. Kullanıcı (2026-12-22): her uygulama aynı biçimde bir kart;
-  Traktör Sür ve Çizelim ilk sırada yan yana, yayında olmayanlar soluk ve altta. Adres "traktor/indir" yerine
+  Traktör Sür ve Traktör Çekme ilk sırada yan yana (2026-12-23), sonra Çizelim; yayında olmayanlar soluk ve altta. Adres "traktor/indir" yerine
   genel ve İngilizce "/download/"; eski adres buraya yönlenir (traktor/indir/index.html).
 -->
 <style>
@@ -48,7 +48,7 @@
   .card.soon { background: rgba(20,8,16,.45); color: #fff4e2; border: 1px solid rgba(255,220,170,.18); box-shadow: none; }
   .card.soon img { filter: grayscale(.3); opacity: .85; }
   .card.soon .mini.off { background: rgba(255,255,255,.12); color: rgba(255,244,226,.75); }
-  /* Bilgisayarda iki sütun: ilk sırada Traktör Sür ve Çizelim yan yana. */
+  /* Bilgisayarda iki sütun: ilk sırada Traktör Sür ve Traktör Çekme yan yana. */
   @media (min-width: 680px) {
     main { max-width: 680px; }
     .cards { grid-template-columns: 1fr 1fr; }
@@ -87,11 +87,12 @@
   var UYG = [
     { ad: { tr: 'Traktör Sür', en: 'Tractor Plow: Farm Driver' }, simge: '/assets/oyunlar/traktor.png',
       play: 'com.kadiruce.traktor', ios: 'https://apps.apple.com/app/id6848572169' },
+    // Kullanıcı (2026-12-23): "Traktör Çekme'yi Çizelim'in üstüne koy".
+    { ad: { tr: 'Traktör Çekme Yarışı', en: 'Tractor Pull' }, simge: '/assets/oyunlar/traktor-cekme.png',
+      play: 'com.kadiruce.traktorcekme', playTarih: '2026-12-23', ios: 'https://apps.apple.com/app/id6848809574' },
     { ad: { tr: 'Çizelim: Fotoğrafı Çiz ve Boya', en: "Let's Draw: Photo to Coloring" }, simge: '/assets/oyunlar/cizelim.png',
       // Çizelim Android (2026-12-23): Play sayfası 404 (henüz herkese açık değil), düğme 'Yakında'ya alındı. Play'de açılınca paket adı com.kadiruce.cizelim ve o günün tarihi (playTarih) geri yazılsın.
       ios: 'https://apps.apple.com/app/id6848809734' },
-    { ad: { tr: 'Traktör Çekme Yarışı', en: 'Tractor Pull' }, simge: '/assets/oyunlar/traktor-cekme.png',
-      play: 'com.kadiruce.traktorcekme', playTarih: '2026-12-23', ios: 'https://apps.apple.com/app/id6848809574' },
     { ad: { tr: 'Ekosistem: Doğa Dengesi', en: 'Ecosystem: Balance of Nature' }, simge: '/assets/oyunlar/ekosistem.png',
       ios: 'https://apps.apple.com/app/id6848809534' },
     { ad: { tr: 'Ördek Ailesi: Yavruları Topla', en: 'Duck Family: Gather Ducklings' }, simge: '/assets/oyunlar/ordek.png',

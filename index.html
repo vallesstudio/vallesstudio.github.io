@@ -35,6 +35,13 @@
   .btns a { display: inline-flex; align-items: center; gap: 6px; }
   .btns a svg { flex: none; width: 15px; height: 15px; }
   .btns a svg.dl { width: 17px; height: 17px; }
+  /* Kullanıcı (2026-12-23): "o hafta yayına girmiş uygulamalara yeni rozeti"; aynı gün: "oyunun üstüne değil,
+     hangi platformda eklenmişse (ör. iPhone) düğmenin köşesine, kırmızı". O mağazada yayına girdiği günden
+     7 gün sonrasına kadar görünür, sonra kendiliğinden kalkar. */
+  .btns a { position: relative; }
+  .btns .yeni { position: absolute; top: -9px; inset-inline-end: -7px; background: #e3262b; color: #fff; font-size: .64rem;
+          font-weight: 800; line-height: 1; padding: 3px 6px; border-radius: 999px; border: 2px solid #fff;
+          box-shadow: 0 2px 4px rgba(0,0,0,.3); letter-spacing: .02em; pointer-events: none; }
   .card .alt { display: block; margin-top: 8px; font-size: .8rem; }
   .card .alt a { color: #ffd9a8; margin-inline-end: 10px; }
 </style>
@@ -47,18 +54,18 @@
   <footer class="valles"><a href="/"><img src="/assets/valles_logo.png" alt="Valles Studio"></a><span><a href="/"><strong>Valles Studio</strong></a> · <a href="mailto:vallesgamestudio@gmail.com">vallesgamestudio@gmail.com</a></span></footer>
 </main>
 <script>
-  var OYUNLAR = [{"slug": "traktor", "ad": {"tr": "Traktör Sür: Tarla ve Pulluk", "en": "Tractor Plow: Farm Driver"}, "pkg": "com.kadiruce.traktor", "ios": "6848572169", "indir": "/download/"}, {"slug": "traktor-cekme", "ad": {"tr": "Traktör Çekme Yarışı", "en": "Tractor Pull"}, "pkg": null, "ios": "6848809574", "indir": null}, {"slug": "ekosistem", "ad": {"tr": "Ekosistem: Doğa Dengesi", "en": "Ecosystem: Balance of Nature"}, "pkg": null, "ios": "6848809534", "indir": null}, {"slug": "ordek", "ad": {"tr": "Ördek Ailesi: Yavruları Topla", "en": "Duck Family: Gather Ducklings"}, "pkg": null, "ios": "6848809209", "indir": null}, {"slug": "hafiza", "ad": {"tr": "Hafıza Dostları: Eşleştirme", "en": "Memory Pals: Matching"}, "pkg": null, "ios": "6848808910", "indir": null}, {"slug": "cizelim", "ad": {"tr": "Çizelim: Fotoğrafı Çiz ve Boya", "en": "Let's Draw: Photo to Coloring"}, "pkg": "com.kadiruce.cizelim", "ios": "6848809734", "indir": "/download/"}];
+  var OYUNLAR = [{"slug": "traktor", "ad": {"tr": "Traktör Sür: Tarla ve Pulluk", "en": "Tractor Plow: Farm Driver"}, "pkg": "com.kadiruce.traktor", "ios": "6848572169", "indir": "/download/"}, {"slug": "traktor-cekme", "ad": {"tr": "Traktör Çekme Yarışı", "en": "Tractor Pull"}, "pkg": null, "ios": "6848809574", "indir": null}, {"slug": "ekosistem", "ad": {"tr": "Ekosistem: Doğa Dengesi", "en": "Ecosystem: Balance of Nature"}, "pkg": null, "ios": "6848809534", "indir": null}, {"slug": "ordek", "ad": {"tr": "Ördek Ailesi: Yavruları Topla", "en": "Duck Family: Gather Ducklings"}, "pkg": null, "ios": "6848809209", "indir": null}, {"slug": "hafiza", "ad": {"tr": "Hafıza Dostları: Eşleştirme", "en": "Memory Pals: Matching"}, "pkg": null, "ios": "6848808910", "indir": null}, {"slug": "cizelim", "ad": {"tr": "Çizelim: Fotoğrafı Çiz ve Boya", "en": "Let's Draw: Photo to Coloring"}, "pkg": "com.kadiruce.cizelim", "playTarih": "2026-12-22", "ios": "6848809734", "indir": "/download/"}];
   var L = {
-    tr: ['Her yaşa uygun, rahatlatıcı, çevrimdışı oyunlar yapan küçük bir bağımsız stüdyo.', 'Google Play', 'App Store', 'Yakında', 'Gizlilik', 'İndir'],
-    en: ['Small indie studio making relaxing offline games for all ages.', 'Google Play', 'App Store', 'Coming soon', 'Privacy', 'Download'],
-    de: ['Kleines Indie-Studio für entspannte Offline-Spiele für alle Altersgruppen.', 'Google Play', 'App Store', 'Bald verfügbar', 'Datenschutz', 'Download'],
-    fr: ['Petit studio indépendant de jeux hors ligne relaxants pour tous les âges.', 'Google Play', 'App Store', 'Bientôt', 'Confidentialité', 'Télécharger'],
-    es: ['Pequeño estudio indie de juegos relajantes sin conexión para todas las edades.', 'Google Play', 'App Store', 'Próximamente', 'Privacidad', 'Descargar'],
-    ar: ['استوديو مستقل صغير يصنع ألعاباً هادئة تعمل دون إنترنت لجميع الأعمار.', 'Google Play', 'App Store', 'قريباً', 'الخصوصية', 'تنزيل'],
-    ja: ['すべての年齢向けの、オフラインで遊べるやさしいゲームを作る小さなインディースタジオ。', 'Google Play', 'App Store', '近日公開', 'プライバシー', 'ダウンロード'],
-    pt: ['Pequeno estúdio indie de jogos relaxantes offline para todas as idades.', 'Google Play', 'App Store', 'Em breve', 'Privacidade', 'Baixar'],
-    id: ['Studio indie kecil pembuat game santai offline untuk segala usia.', 'Google Play', 'App Store', 'Segera hadir', 'Privasi', 'Unduh'],
-    bn: ['সব বয়সের জন্য আরামদায়ক অফলাইন গেম তৈরি করা একটি ছোট ইন্ডি স্টুডিও।', 'Google Play', 'App Store', 'শীঘ্রই আসছে', 'গোপনীয়তা', 'ডাউনলোড']
+    tr: ['Her yaşa uygun, rahatlatıcı, çevrimdışı oyunlar yapan küçük bir bağımsız stüdyo.', 'Google Play', 'App Store', 'Yakında', 'Gizlilik', 'İndir', 'Yeni'],
+    en: ['Small indie studio making relaxing offline games for all ages.', 'Google Play', 'App Store', 'Coming soon', 'Privacy', 'Download', 'New'],
+    de: ['Kleines Indie-Studio für entspannte Offline-Spiele für alle Altersgruppen.', 'Google Play', 'App Store', 'Bald verfügbar', 'Datenschutz', 'Download', 'Neu'],
+    fr: ['Petit studio indépendant de jeux hors ligne relaxants pour tous les âges.', 'Google Play', 'App Store', 'Bientôt', 'Confidentialité', 'Télécharger', 'Nouveau'],
+    es: ['Pequeño estudio indie de juegos relajantes sin conexión para todas las edades.', 'Google Play', 'App Store', 'Próximamente', 'Privacidad', 'Descargar', 'Nuevo'],
+    ar: ['استوديو مستقل صغير يصنع ألعاباً هادئة تعمل دون إنترنت لجميع الأعمار.', 'Google Play', 'App Store', 'قريباً', 'الخصوصية', 'تنزيل', 'جديد'],
+    ja: ['すべての年齢向けの、オフラインで遊べるやさしいゲームを作る小さなインディースタジオ。', 'Google Play', 'App Store', '近日公開', 'プライバシー', 'ダウンロード', '新着'],
+    pt: ['Pequeno estúdio indie de jogos relaxantes offline para todas as idades.', 'Google Play', 'App Store', 'Em breve', 'Privacidade', 'Baixar', 'Novo'],
+    id: ['Studio indie kecil pembuat game santai offline untuk segala usia.', 'Google Play', 'App Store', 'Segera hadir', 'Privasi', 'Unduh', 'Baru'],
+    bn: ['সব বয়সের জন্য আরামদায়ক অফলাইন গেম তৈরি করা একটি ছোট ইন্ডি স্টুডিও।', 'Google Play', 'App Store', 'শীঘ্রই আসছে', 'গোপনীয়তা', 'ডাউনলোড', 'নতুন']
   };
   var lang = (navigator.language || 'en').toLowerCase().slice(0, 2);
   if (lang === 'in') lang = 'id';
@@ -73,13 +80,21 @@
     apple: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>',
     dl: '<svg class="dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>'
   };
-  // Mağaza düğmesi: logo + yazı + indirme oku.
-  function magaza(sinif, yazi, link, logo) {
+  // playTarih: Google Play'de yayına girdiği gün (elle; Play herkese açık tarih vermiyor). iPhone tarihi
+  // Apple'ın cevabındaki releaseDate. Yeni bir uygulama Play'e çıkınca pkg ile birlikte playTarih de yazılsın.
+  // O mağazada son 7 gün içinde yayına girdiyse true (tarih: 'YYYY-AA-GG' ya da Apple'ın releaseDate'i).
+  function yeniMi(d) {
+    var t0 = d ? Date.parse(d) : NaN, simdi = Date.now();
+    return t0 <= simdi && simdi - t0 < 7 * 864e5;
+  }
+  // Mağaza düğmesi: logo + yazı + indirme oku; o mağazada yeniyse köşesinde kırmızı "Yeni".
+  function magaza(sinif, yazi, link, logo, tarih) {
     var a = document.createElement('a');
     a.className = sinif; a.href = link;
     a.setAttribute('aria-label', t[5] + ' · ' + yazi);
     a.innerHTML = logo + '<span></span>' + SVG.dl;
     a.querySelector('span').textContent = yazi;
+    if (yeniMi(tarih)) el(a, 'span', 'yeni', t[6]);
     return a;
   }
   var grid = document.getElementById('grid');
@@ -89,10 +104,10 @@
     var sag = el(c, 'div');
     el(sag, 'h2', '', lang === 'tr' ? o.ad.tr : o.ad.en);
     var b = el(sag, 'div', 'btns');
-    if (o.pkg) b.appendChild(magaza('play', t[1], 'https://play.google.com/store/apps/details?id=' + o.pkg, SVG.play));
+    if (o.pkg) b.appendChild(magaza('play', t[1], 'https://play.google.com/store/apps/details?id=' + o.pkg, SVG.play, o.playTarih));
     var ios = el(b, 'span', 'soon', 'iOS · ' + t[3]);
     window['ios_' + o.ios] = function (r) {
-      if (r && r.resultCount > 0) b.replaceChild(magaza('ios', t[2], 'https://apps.apple.com/app/id' + o.ios, SVG.apple), ios);
+      if (r && r.resultCount > 0) b.replaceChild(magaza('ios', t[2], 'https://apps.apple.com/app/id' + o.ios, SVG.apple, r.results[0] && r.results[0].releaseDate), ios);
     };
     var s = document.createElement('script'); s.async = true; s.src = 'https://itunes.apple.com/lookup?id=' + o.ios + '&callback=ios_' + o.ios + '&_=' + Date.now(); document.body.appendChild(s);
     if (!o.pkg) el(b, 'span', 'soon', 'Android · ' + t[3]);

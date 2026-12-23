@@ -53,11 +53,13 @@
     main { max-width: 680px; }
     .cards { grid-template-columns: 1fr 1fr; }
   }
-  /* Kullanıcı (2026-12-23): "o hafta yayına girmiş uygulamalara yeni rozeti". Bir mağazada yayına girdiği
-     günden 7 gün sonrasına kadar kartın sağ üstünde; süre dolunca kendiliğinden kalkar. */
-  .yeni { margin-inline-start: auto; align-self: flex-start; flex: none; background: var(--orange); color: #fff;
-          font-size: .78rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; box-shadow: 0 2px 0 #b34e00;
-          letter-spacing: .02em; }
+  /* Kullanıcı (2026-12-23): "o hafta yayına girmiş uygulamalara yeni rozeti"; aynı gün: "oyunun üstüne değil,
+     hangi platformda eklenmişse (ör. iPhone) düğmenin köşesine, kırmızı". O mağazada yayına girdiği günden
+     7 gün sonrasına kadar görünür, sonra kendiliğinden kalkar. */
+  a.mini { position: relative; }
+  .yeni { position: absolute; top: -9px; inset-inline-end: -6px; background: #e3262b; color: #fff; font-size: .68rem;
+          font-weight: 800; line-height: 1; padding: 4px 7px; border-radius: 999px; border: 2px solid #fff;
+          box-shadow: 0 2px 4px rgba(0,0,0,.3); letter-spacing: .02em; pointer-events: none; }
   .hint { margin-top: 18px; font-size: .9rem; opacity: .95; line-height: 1.4; }
 </style>
 <link rel="stylesheet" href="/valles.css">
@@ -80,7 +82,7 @@
   // yayındaysa yazılır. ios: App Store linki; yayından önce de yazılabilir: sayfa Apple'ın açık aramasına
   // (itunes.apple.com/lookup) sorar, açılana kadar kartta "Yakında" görünür.
   // playTarih: Google Play'de yayına girdiği gün (YYYY-AA-GG). Play herkese açık tarih vermediği için elle
-  // yazılır; iPhone tarihi Apple'ın cevabındaki releaseDate'ten gelir. İkisinden biri son 7 gündeyse "Yeni" rozeti.
+  // yazılır; iPhone tarihi Apple'ın cevabındaki releaseDate'ten gelir. O mağazada son 7 gündeyse o düğmenin köşesinde "Yeni" rozeti.
   // Yeni bir uygulama Play'e çıkınca play ile birlikte playTarih de yazılsın.
   var UYG = [
     { ad: { tr: 'Traktör Sür', en: 'Tractor Plow: Farm Driver' }, simge: '/assets/oyunlar/traktor.png',
@@ -149,13 +151,10 @@
 
   var iosYayinda = {};   // App Store no → Apple'ın verdiği ilk yayın tarihi (releaseDate)
   function iosNo(link) { var m = /id(\d+)/.exec(link || ''); return m ? m[1] : ''; }
-  // Yayındaki mağazalardan birinde son 7 gün içinde yayına girdiyse true.
-  function yeniMi(k) {
-    var simdi = Date.now(), hafta = 7 * 864e5;
-    return [k.a && k.o.playTarih, k.s && iosYayinda[iosNo(k.o.ios)]].some(function (d) {
-      var t0 = d ? Date.parse(d) : NaN;
-      return t0 <= simdi && simdi - t0 < hafta;
-    });
+  // O mağazada son 7 gün içinde yayına girdiyse true (tarih: 'YYYY-AA-GG' ya da Apple'ın releaseDate'i).
+  function yeniMi(d) {
+    var t0 = d ? Date.parse(d) : NaN, simdi = Date.now();
+    return t0 <= simdi && simdi - t0 < 7 * 864e5;
   }
   // Sıra: en az bir mağazada yayında olanlar UYG sırasıyla, sonra hiç yayında olmayanlar (soluk).
   function kartlar() {
@@ -171,10 +170,9 @@
       resim.src = k.o.simge;
       resim.alt = '';
       ekle(bas, 'strong', '', k.o.ad[lang] || k.o.ad.en);
-      if (k.var && yeniMi(k)) ekle(bas, 'span', 'yeni', t[4]);
       var dugmeler = [
-        k.a ? ['mini android', 'Android', playLink(k.o.play)] : ['mini off', 'Android · ' + t[1]],
-        k.s ? ['mini ios', 'iPhone', k.o.ios] : ['mini off', 'iPhone · ' + t[1]]
+        k.a ? ['mini android', 'Android', playLink(k.o.play), k.o.playTarih] : ['mini off', 'Android · ' + t[1]],
+        k.s ? ['mini ios', 'iPhone', k.o.ios, iosYayinda[iosNo(k.o.ios)]] : ['mini off', 'iPhone · ' + t[1]]
       ];
       // Telefonun kendi mağazası önde.
       if (isIOS) dugmeler.reverse();
@@ -186,6 +184,7 @@
         l.setAttribute('aria-label', t[3] + ' · ' + d[1]);
         l.innerHTML = (d[0].indexOf('android') >= 0 ? SVG.play : SVG.apple) + '<span></span>' + SVG.dl;
         l.querySelector('span').textContent = d[1];
+        if (yeniMi(d[3])) ekle(l, 'span', 'yeni', t[4]);
       });
     });
   }

@@ -53,6 +53,11 @@
     main { max-width: 680px; }
     .cards { grid-template-columns: 1fr 1fr; }
   }
+  /* Kullanıcı (2026-12-23): "o hafta yayına girmiş uygulamalara yeni rozeti". Bir mağazada yayına girdiği
+     günden 7 gün sonrasına kadar kartın sağ üstünde; süre dolunca kendiliğinden kalkar. */
+  .yeni { margin-inline-start: auto; align-self: flex-start; flex: none; background: var(--orange); color: #fff;
+          font-size: .78rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; box-shadow: 0 2px 0 #b34e00;
+          letter-spacing: .02em; }
   .hint { margin-top: 18px; font-size: .9rem; opacity: .95; line-height: 1.4; }
 </style>
 <link rel="stylesheet" href="/valles.css">
@@ -74,11 +79,14 @@
   // simge: mağaza simgesinin kopyası (store/icon/icon_512.png). play: Android paket adı, yalnızca Google Play'de
   // yayındaysa yazılır. ios: App Store linki; yayından önce de yazılabilir: sayfa Apple'ın açık aramasına
   // (itunes.apple.com/lookup) sorar, açılana kadar kartta "Yakında" görünür.
+  // playTarih: Google Play'de yayına girdiği gün (YYYY-AA-GG). Play herkese açık tarih vermediği için elle
+  // yazılır; iPhone tarihi Apple'ın cevabındaki releaseDate'ten gelir. İkisinden biri son 7 gündeyse "Yeni" rozeti.
+  // Yeni bir uygulama Play'e çıkınca play ile birlikte playTarih de yazılsın.
   var UYG = [
     { ad: { tr: 'Traktör Sür', en: 'Tractor Plow: Farm Driver' }, simge: '/assets/oyunlar/traktor.png',
       play: 'com.kadiruce.traktor', ios: 'https://apps.apple.com/app/id6848572169' },
     { ad: { tr: 'Çizelim: Fotoğrafı Çiz ve Boya', en: "Let's Draw: Photo to Coloring" }, simge: '/assets/oyunlar/cizelim.png',
-      play: 'com.kadiruce.cizelim', ios: 'https://apps.apple.com/app/id6848809734' },
+      play: 'com.kadiruce.cizelim', playTarih: '2026-12-22', ios: 'https://apps.apple.com/app/id6848809734' },
     { ad: { tr: 'Traktör Çekme Yarışı', en: 'Tractor Pull' }, simge: '/assets/oyunlar/traktor-cekme.png',
       ios: 'https://apps.apple.com/app/id6848809574' },
     { ad: { tr: 'Ekosistem: Doğa Dengesi', en: 'Ecosystem: Balance of Nature' }, simge: '/assets/oyunlar/ekosistem.png',
@@ -90,17 +98,17 @@
   ];
 
   var T = {
-    tr: ['Ücretsiz uygulamalarımız · Android ve iPhone', 'Yakında', 'Açılmazsa sağ üstteki ⋯ menüsünden "Tarayıcıda aç"ı seçin.', 'İndir'],
-    en: ['Our free apps · Android & iPhone', 'Soon', 'If it doesn\'t open, tap ⋯ at the top right and choose "Open in browser".', 'Download'],
-    de: ['Unsere kostenlosen Apps · Android & iPhone', 'Bald', 'Öffnet sich nichts? Oben rechts ⋯ → „Im Browser öffnen“.', 'Herunterladen'],
-    fr: ['Nos applis gratuites · Android et iPhone', 'Bientôt', 'Si rien ne s\'ouvre : ⋯ en haut à droite → « Ouvrir dans le navigateur ».', 'Télécharger'],
-    es: ['Nuestras apps gratis · Android y iPhone', 'Pronto', 'Si no se abre, toca ⋯ arriba a la derecha → «Abrir en el navegador».', 'Descargar'],
-    ar: ['تطبيقاتنا المجانية · Android و iPhone', 'قريبًا', 'إذا لم يفتح، اضغط ⋯ في الأعلى واختر «فتح في المتصفح».', 'تنزيل'],
-    ja: ['無料アプリ · Android・iPhone', '近日公開', '開かない場合は右上の ⋯ から「ブラウザで開く」を選んでください。', 'ダウンロード'],
-    pt: ['Nossos apps grátis · Android e iPhone', 'Em breve', 'Se não abrir, toque em ⋯ no canto superior → "Abrir no navegador".', 'Baixar'],
-    id: ['Aplikasi gratis kami · Android & iPhone', 'Segera', 'Jika tidak terbuka, ketuk ⋯ di kanan atas → "Buka di browser".', 'Unduh'],
+    tr: ['Ücretsiz uygulamalarımız · Android ve iPhone', 'Yakında', 'Açılmazsa sağ üstteki ⋯ menüsünden "Tarayıcıda aç"ı seçin.', 'İndir', 'Yeni'],
+    en: ['Our free apps · Android & iPhone', 'Soon', 'If it doesn\'t open, tap ⋯ at the top right and choose "Open in browser".', 'Download', 'New'],
+    de: ['Unsere kostenlosen Apps · Android & iPhone', 'Bald', 'Öffnet sich nichts? Oben rechts ⋯ → „Im Browser öffnen“.', 'Herunterladen', 'Neu'],
+    fr: ['Nos applis gratuites · Android et iPhone', 'Bientôt', 'Si rien ne s\'ouvre : ⋯ en haut à droite → « Ouvrir dans le navigateur ».', 'Télécharger', 'Nouveau'],
+    es: ['Nuestras apps gratis · Android y iPhone', 'Pronto', 'Si no se abre, toca ⋯ arriba a la derecha → «Abrir en el navegador».', 'Descargar', 'Nuevo'],
+    ar: ['تطبيقاتنا المجانية · Android و iPhone', 'قريبًا', 'إذا لم يفتح، اضغط ⋯ في الأعلى واختر «فتح في المتصفح».', 'تنزيل', 'جديد'],
+    ja: ['無料アプリ · Android・iPhone', '近日公開', '開かない場合は右上の ⋯ から「ブラウザで開く」を選んでください。', 'ダウンロード', '新着'],
+    pt: ['Nossos apps grátis · Android e iPhone', 'Em breve', 'Se não abrir, toque em ⋯ no canto superior → "Abrir no navegador".', 'Baixar', 'Novo'],
+    id: ['Aplikasi gratis kami · Android & iPhone', 'Segera', 'Jika tidak terbuka, ketuk ⋯ di kanan atas → "Buka di browser".', 'Unduh', 'Baru'],
     // Bengalce (2026-12-22): yalnızca sosyal medya dili; uygulama adları İngilizce kalır (ad.bn yok → ad.en).
-    bn: ['বিনামূল্যের অ্যাপ · Android ও iPhone', 'শীঘ্রই', 'না খুললে উপরে ডানদিকের ⋯ চাপুন → "ব্রাউজারে খুলুন"।', 'ডাউনলোড']
+    bn: ['বিনামূল্যের অ্যাপ · Android ও iPhone', 'শীঘ্রই', 'না খুললে উপরে ডানদিকের ⋯ চাপুন → "ব্রাউজারে খুলুন"।', 'ডাউনলোড', 'নতুন']
   };
   var lang = (navigator.language || 'tr').toLowerCase().slice(0, 2);
   if (lang === 'in') lang = 'id';
@@ -139,8 +147,16 @@
     dl: '<svg class="dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>'
   };
 
-  var iosYayinda = {};
+  var iosYayinda = {};   // App Store no → Apple'ın verdiği ilk yayın tarihi (releaseDate)
   function iosNo(link) { var m = /id(\d+)/.exec(link || ''); return m ? m[1] : ''; }
+  // Yayındaki mağazalardan birinde son 7 gün içinde yayına girdiyse true.
+  function yeniMi(k) {
+    var simdi = Date.now(), hafta = 7 * 864e5;
+    return [k.a && k.o.playTarih, k.s && iosYayinda[iosNo(k.o.ios)]].some(function (d) {
+      var t0 = d ? Date.parse(d) : NaN;
+      return t0 <= simdi && simdi - t0 < hafta;
+    });
+  }
   // Sıra: en az bir mağazada yayında olanlar UYG sırasıyla, sonra hiç yayında olmayanlar (soluk).
   function kartlar() {
     var izgara = document.getElementById('cards');
@@ -155,6 +171,7 @@
       resim.src = k.o.simge;
       resim.alt = '';
       ekle(bas, 'strong', '', k.o.ad[lang] || k.o.ad.en);
+      if (k.var && yeniMi(k)) ekle(bas, 'span', 'yeni', t[4]);
       var dugmeler = [
         k.a ? ['mini android', 'Android', playLink(k.o.play)] : ['mini off', 'Android · ' + t[1]],
         k.s ? ['mini ios', 'iPhone', k.o.ios] : ['mini off', 'iPhone · ' + t[1]]
@@ -175,7 +192,7 @@
   kartlar();   // önce App Store'u bilmeden; cevap gelince yeniden dizilir
   var nolar = UYG.map(function (o) { return iosNo(o.ios); }).filter(Boolean);
   window.iosCevap = function (r) {
-    (r && r.results || []).forEach(function (x) { iosYayinda[String(x.trackId)] = true; });
+    (r && r.results || []).forEach(function (x) { iosYayinda[String(x.trackId)] = x.releaseDate || true; });
     kartlar();
   };
   var sor = document.createElement('script');

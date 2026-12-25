@@ -18,7 +18,24 @@
   body { margin: 0; min-height: 100vh; font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: #fff4e2;
          background: linear-gradient(#221434 0%, #5a2a3c 45%, #8a3a2c 75%, #3a1618 100%) fixed; }
   body::before { opacity: .10; filter: brightness(0) invert(1); }
-  .hero { width: 100%; aspect-ratio: 16 / 9; max-height: 62vh; object-fit: cover; display: block; }
+  /* Kullanıcı (2026-12-25): kapaktaki simge sırası "deste kartı şeklinde olsun". Kapağın simgesiz hâli arka plan,
+     simgeler üstünde yelpaze gibi açılmış iskambil kartları (OYUNLAR listesinden; yeni oyun eklenince kendisi girer).
+     Kart eni kapak yüksekliğine göre: kapak = min(56,25vw, 62vh), kart = kapağın ~%20'si. */
+  .hero { position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: 62vh; overflow: hidden;
+          background: url(/assets/valles_kapak_simgesiz.jpg) center / cover no-repeat; }
+  .deste { --w: min(11vw, 12.2vh); position: absolute; left: 50%; top: 44%; width: 0; height: 0; }
+  .deste a { position: absolute; left: calc(var(--w) / -2); top: 0; width: var(--w); aspect-ratio: 5 / 6.6;
+             padding: calc(var(--w) * .07); border-radius: calc(var(--w) * .12); background: #fff8ec;
+             border: 1px solid rgba(120, 60, 30, .25); box-shadow: 0 calc(var(--w) * .06) calc(var(--w) * .14) rgba(20, 8, 16, .55);
+             display: flex; flex-direction: column; text-decoration: none; color: #4a2418;
+             transform-origin: 50% 330%; transform: rotate(var(--r)); animation: ac .9s cubic-bezier(.2, .8, .25, 1) both;
+             animation-delay: calc(var(--i) * 60ms); transition: transform .2s ease; }
+  .deste a img { width: 100%; aspect-ratio: 1; border-radius: calc(var(--w) * .1); display: block; }
+  .deste a i { flex: 1; background: url(/assets/valles_amblem.png) center / auto 62% no-repeat; opacity: .75; }
+  @media (max-width: 600px) { .deste { --w: 13.5vw; top: 46%; } }
+  .deste a:hover, .deste a:focus-visible { transform: rotate(var(--r)) translateY(-14%); z-index: 9; outline: none; }
+  @keyframes ac { from { transform: rotate(0deg) translateY(8%); opacity: 0; } to { transform: rotate(var(--r)); opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .deste a { animation: none; transition: none; } }
   main { max-width: 980px; margin: 0 auto; padding: 24px 16px 32px; }
   p.lead { text-align: center; font-size: 1.15rem; margin: 6px 0 26px; opacity: .95; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
@@ -47,7 +64,7 @@
 </style>
 </head>
 <body>
-<img class="hero" src="/assets/valles_kapak.jpg" alt="Valles Studio">
+<div class="hero" role="img" aria-label="Valles Studio"><div class="deste" id="deste"></div></div>
 <main>
   <p class="lead" id="lead">Small indie studio making relaxing offline games for all ages.</p>
   <div class="grid" id="grid"></div>
@@ -55,7 +72,7 @@
 </main>
 <script>
   // Çizelim Android: Play'de yayında (2026-12-24). Ekosistem Android: Play'de yayında (2026-12-25).
-  var OYUNLAR = [{"slug": "traktor", "ad": {"tr": "Traktör Sür: Tarla ve Pulluk", "en": "Tractor Plow: Farm Driver"}, "pkg": "com.kadiruce.traktor", "ios": "6848572169", "indir": "/download/"}, {"slug": "traktor-cekme", "ad": {"tr": "Traktör Çekme Yarışı", "en": "Tractor Pull"}, "pkg": "com.kadiruce.traktorcekme", "playTarih": "2026-12-23", "ios": "6848809574", "indir": "/download/"}, {"slug": "ekosistem", "ad": {"tr": "Ekosistem: Doğa Dengesi", "en": "Ecosystem: Balance of Nature"}, "pkg": "com.kadiruce.ekosistem", "playTarih": "2026-12-25", "ios": "6848809534", "indir": "/download/"}, {"slug": "ordek", "ad": {"tr": "Ördek Ailesi: Yavruları Topla", "en": "Duck Family: Gather Ducklings"}, "pkg": null, "ios": "6848809209", "indir": null}, {"slug": "hafiza", "ad": {"tr": "Hafıza Dostları: Eşleştirme", "en": "Memory Pals: Matching"}, "pkg": null, "ios": "6848808910", "indir": null}, {"slug": "cizelim", "ad": {"tr": "Çizelim: Fotoğrafı Çiz ve Boya", "en": "Let's Draw: Photo to Coloring"}, "pkg": "com.kadiruce.cizelim", "playTarih": "2026-12-24", "ios": "6848809734", "indir": "/download/"}];
+  var OYUNLAR = [{"slug": "traktor", "ad": {"tr": "Traktör Sür: Tarla ve Pulluk", "en": "Tractor Plow: Farm Driver"}, "pkg": "com.kadiruce.traktor", "ios": "6848572169", "indir": "/download/"}, {"slug": "traktor-cekme", "ad": {"tr": "Traktör Çekme Yarışı", "en": "Tractor Pull"}, "pkg": "com.kadiruce.traktorcekme", "playTarih": "2026-12-23", "ios": "6848809574", "indir": "/download/"}, {"slug": "ekosistem", "ad": {"tr": "Ekosistem: Doğa Dengesi", "en": "Ecosystem: Balance of Nature"}, "pkg": "com.kadiruce.ekosistem", "playTarih": "2026-12-25", "ios": "6848809534", "indir": "/download/"}, {"slug": "ordek", "ad": {"tr": "Ördek Ailesi: Yavruları Topla", "en": "Duck Family: Gather Ducklings"}, "pkg": null, "ios": "6848809209", "indir": null}, {"slug": "hafiza", "ad": {"tr": "Hafıza Dostları: Eşleştirme", "en": "Memory Pals: Matching"}, "pkg": null, "ios": "6848808910", "indir": null}, {"slug": "cizelim", "ad": {"tr": "Çizelim: Fotoğrafı Çiz ve Boya", "en": "Let's Draw: Photo to Coloring"}, "pkg": "com.kadiruce.cizelim", "playTarih": "2026-12-24", "ios": "6848809734", "indir": "/download/"}, {"slug": "firil", "ad": {"tr": "Fırıl: Şeker Fırlatma", "en": "Fırıl"}, "pkg": null, "ios": null, "indir": null}];
   var L = {
     tr: ['Her yaşa uygun, rahatlatıcı, çevrimdışı oyunlar yapan küçük bir bağımsız stüdyo.', 'Google Play', 'App Store', 'Yakında', 'Gizlilik', 'İndir', 'Yeni'],
     en: ['Small indie studio making relaxing offline games for all ages.', 'Google Play', 'App Store', 'Coming soon', 'Privacy', 'Download', 'New'],
@@ -98,19 +115,35 @@
     if (yeniMi(tarih)) el(a, 'span', 'yeni', t[6]);
     return a;
   }
+  // Kapaktaki deste: her oyun bir kart, ortadaki dik, yanlara doğru açılır; dokununca aşağıdaki kartına gider.
+  var deste = document.getElementById('deste'), n = OYUNLAR.length;
+  OYUNLAR.forEach(function (o, i) {
+    var k = el(deste, 'a');
+    k.href = '#oyun-' + o.slug;
+    k.style.setProperty('--r', ((i - (n - 1) / 2) * 10) + 'deg');
+    k.style.setProperty('--i', i);
+    var ad = (lang === 'tr' ? o.ad.tr : o.ad.en);
+    k.setAttribute('aria-label', ad);
+    var im = el(k, 'img'); im.src = '/assets/oyunlar/' + o.slug + '.png'; im.alt = '';
+    el(k, 'i');   // kartın alt kısmı: Valles amblemi
+  });
   var grid = document.getElementById('grid');
   OYUNLAR.forEach(function (o) {
     var c = el(grid, 'div', 'card');
+    c.id = 'oyun-' + o.slug;
     var img = el(c, 'img'); img.src = '/assets/oyunlar/' + o.slug + '.png'; img.alt = '';
     var sag = el(c, 'div');
     el(sag, 'h2', '', lang === 'tr' ? o.ad.tr : o.ad.en);
     var b = el(sag, 'div', 'btns');
     if (o.pkg) b.appendChild(magaza('play', t[1], 'https://play.google.com/store/apps/details?id=' + o.pkg, SVG.play, o.playTarih));
     var ios = el(b, 'span', 'soon', 'iOS · ' + t[3]);
-    window['ios_' + o.ios] = function (r) {
-      if (r && r.resultCount > 0) b.replaceChild(magaza('ios', t[2], 'https://apps.apple.com/app/id' + o.ios, SVG.apple, r.results[0] && r.results[0].releaseDate), ios);
-    };
-    var s = document.createElement('script'); s.async = true; s.src = 'https://itunes.apple.com/lookup?id=' + o.ios + '&callback=ios_' + o.ios + '&_=' + Date.now(); document.body.appendChild(s);
+    // App Store kimliği henüz yoksa (ör. Fırıl) Apple'a sorulmaz, "Yakında" kalır.
+    if (o.ios) {
+      window['ios_' + o.ios] = function (r) {
+        if (r && r.resultCount > 0) b.replaceChild(magaza('ios', t[2], 'https://apps.apple.com/app/id' + o.ios, SVG.apple, r.results[0] && r.results[0].releaseDate), ios);
+      };
+      var s = document.createElement('script'); s.async = true; s.src = 'https://itunes.apple.com/lookup?id=' + o.ios + '&callback=ios_' + o.ios + '&_=' + Date.now(); document.body.appendChild(s);
+    }
     if (!o.pkg) el(b, 'span', 'soon', 'Android · ' + t[3]);
     var alt = el(sag, 'span', 'alt');
     if (o.indir) el(alt, 'a', '', t[5]).href = o.indir;

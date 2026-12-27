@@ -34,7 +34,7 @@ button:focus-visible{outline:3px solid var(--cocoa);outline-offset:3px}
 h1,h2,.num{font-family:"Lilita One","Baloo 2",system-ui,sans-serif;font-weight:400;margin:0;line-height:1.05}
 [hidden]{display:none!important}
 #bg{position:fixed;inset:0;width:100%;height:100%}
-#cv{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer}
+#cv,.tv{position:fixed;inset:0;width:100%;height:100%}#cv{touch-action:none;cursor:pointer}.tv{pointer-events:none}
 #app{position:relative;height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;pointer-events:none;padding:calc(10px + var(--tepe)) 14px 14px;gap:6px}
 #app button{pointer-events:auto}
 #hud{display:grid;gap:8px;width:100%;max-width:560px;margin:auto}
@@ -234,6 +234,6 @@ html:not([data-yazi=latin]) :is(h1,h2,.num){font-weight:800}html:not([data-yazi=
 </main>
 <div id="modal" class="veil" hidden role="dialog" aria-modal="true"><div class="card" id="card"></div></div>
 <div id="cantaAc" hidden></div><div id="perde" hidden></div><div id="bilgi" role="status" hidden></div>
-<script src="oyun.js?v=3c2b8140"></script>
+<script src="oyun.js?v=ef29696b"></script>
 </body>
 </html>

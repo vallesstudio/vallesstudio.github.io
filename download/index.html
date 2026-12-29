@@ -158,6 +158,16 @@
     dl: '<svg class="dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>'
   };
 
+  // Tıklama sayacı (GoatCounter, çerezsiz): hangi oyunun hangi düğmesine basıldı, ör. 'android-traktor'.
+  // Ziyaretleri ve nereden gelindiğini sayfanın altındaki count.js sayar.
+  function say(a, tur, o) {
+    var ad = tur + '-' + o.simge.split('/').pop().replace('.png', '');
+    a.addEventListener('click', function () {
+      var g = window.goatcounter;
+      if (g && g.count) g.count({ path: ad, title: ad, event: true });
+    });
+  }
+
   var iosYayinda = {};   // App Store no → Apple'ın verdiği ilk yayın tarihi (releaseDate)
   function iosNo(link) { var m = /id(\d+)/.exec(link || ''); return m ? m[1] : ''; }
   // O mağazada son 7 gün içinde yayına girdiyse true (tarih: 'YYYY-AA-GG' ya da Apple'ın releaseDate'i).
@@ -182,6 +192,7 @@
       if (k.o.web) {
         var w = ekle(ekle(kart, 'div', 'row'), 'a', 'mini web');
         w.href = k.o.web;
+        say(w, 'web', k.o);
         w.innerHTML = SVG.web + '<span></span>';
         w.querySelector('span').textContent = t[5];
         if (yeniMi(k.o.webTarih)) ekle(w, 'span', 'yeni', t[4]);
@@ -197,6 +208,7 @@
         if (!d[2]) { ekle(sira, 'span', d[0], d[1]); return; }
         var l = ekle(sira, 'a', d[0]);
         l.href = d[2];
+        say(l, d[0].indexOf('android') >= 0 ? 'android' : 'iphone', k.o);
         l.setAttribute('aria-label', t[3] + ' · ' + d[1]);
         l.innerHTML = (d[0].indexOf('android') >= 0 ? SVG.play : SVG.apple) + '<span></span>' + SVG.dl;
         l.querySelector('span').textContent = d[1];
@@ -215,5 +227,6 @@
   sor.src = 'https://itunes.apple.com/lookup?id=' + nolar.join(',') + '&callback=iosCevap&_=' + Date.now(); // _: Apple'ın önbelleğindeki eski cevabı atlatır
   document.body.appendChild(sor);
 </script>
+<script data-goatcounter="https://vallesstudio.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
